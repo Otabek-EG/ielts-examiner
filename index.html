@@ -28,6 +28,7 @@ details{border-bottom:1px solid var(--line);padding:8px 0}
 <section id="exam" hidden>
  <p class="mute" id="stage"></p><div id="card" class="box cue" hidden></div><div id="say" class="box" hidden></div>
  <div id="timer"></div><p id="msg" class="mute" role="status"></p>
+ <p class="mute">Mikrofon: <meter id="level" min="0" max="0.2" value="0"></meter> <span id="micinfo"></span></p>
  <button id="done" hidden>Javobni tugatdim</button><button id="next" class="alt">Keyingi qismga oʻtish</button><button id="retry" hidden>Qayta urinish</button><button id="quit" class="alt">Bosh sahifa</button>
  <div id="report"></div>
 </section></main>
@@ -73,7 +74,9 @@ async function start(mode){
   me.in=new AudioContext({sampleRate:16000});
   const node=me.in.createScriptProcessor(2048,1,1);
   node.onaudioprocess=e=>mic(me,e.inputBuffer.getChannelData(0));
-  me.in.createMediaStreamSource(me.stream).connect(node);node.connect(me.in.destination);
+  me.node=node;me.in.createMediaStreamSource(me.stream).connect(node);node.connect(me.in.destination);
+  await me.in.resume();await me.out.resume();
+  $('micinfo').textContent=me.stream.getAudioTracks()[0].label;
   const steps=await plan(mode);if(S!==me)return;
   me.parts=[1,2,3].map(n=>({n,steps:steps.filter(s=>s.part===n)})).filter(x=>x.steps.length);
   connect();
@@ -83,7 +86,9 @@ const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...
 const tx=(me,o)=>me.ws?.readyState===1&&me.ws.send(JSON.stringify(o));
 const playing=me=>me.out.currentTime<me.at+.3;
 function mic(me,f){
- if(S!==me||!me.open||playing(me))return;
+ if(S!==me)return;
+ $('level').value=Math.sqrt(f.reduce((s,x)=>s+x*x,0)/f.length);
+ if(!me.open||playing(me))return;
  const pcm=new Int16Array(f.length);let sum=0;
  f.forEach((x,i)=>{pcm[i]=Math.max(-1,Math.min(1,x))*32767;sum+=x*x;});
  tx(me,{realtimeInput:{audio:{data:b64(new Uint8Array(pcm.buffer)),mimeType:'audio/pcm;rate=16000'}}});
@@ -165,7 +170,9 @@ function wav(chunks){
 }
 function fail(e,fn){$('msg').textContent=e.message;pending=fn;$('retry').hidden=false;}
 async function finish(){
- const me=S;$('next').hidden=$('done').hidden=true;stopClock();$('say').hidden=$('card').hidden=true;$('msg').textContent='Natija tayyorlanmoqda…';
+ const me=S;$('next').hidden=$('done').hidden=true;stopClock();
+ if(!S.log.some(x=>x.who==='candidate')){$('msg').textContent='Javobingiz eshitilmadi, shuning uchun baho qoʻyilmadi. Mikrofon indikatorini tekshirib, qayta urinib koʻring.';return;}
+ $('msg').textContent='Natija tayyorlanmoqda…';$('say').hidden=$('card').hidden=true;$('msg').textContent='Natija tayyorlanmoqda…';
  try{
   const r=await api('report',{mode:S.mode,log:S.log},Object.values(S.samples).filter(a=>a.length).map(wav));if(S!==me)return;
   const k=[['Fluency and Coherence',r.fluency],['Lexical Resource',r.lexical],['Grammar',r.grammar],['Pronunciation',r.pronunciation]];
