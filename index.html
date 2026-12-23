@@ -1,0 +1,205 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IELTS Speaking Examiner</title>
+<style>
+:root{color-scheme:light;--bg:#eef2f3;--card:#fff;--ink:#14323a;--mute:#5b7178;--line:#cbd8db;--acc:#0b6e6e;--on:#fff;--cue:#fff3bf}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1c20;--card:#172a30;--ink:#e3eef0;--mute:#9db4ba;--line:#2e474e;--acc:#5cc8c0;--on:#08191b;--cue:#3d3716}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:680px;margin:auto;padding:24px 16px}
+h1{font:700 1.8rem Georgia,serif;margin:0 0 16px}
+button,.file{font:inherit;cursor:pointer;background:var(--acc);color:var(--on);border:0;border-radius:6px;padding:12px 18px;margin:4px 4px 4px 0}
+button:disabled{opacity:.4}
+.alt{background:none;color:var(--acc);border:1px solid var(--acc)}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.modes button{margin:0}.modes .full{grid-column:1/-1;padding:20px}
+input[type=password]{font:inherit;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);width:100%;box-sizing:border-box;margin-bottom:12px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;margin:12px 0}
+.cue{background:var(--cue);font-family:Georgia,serif}
+.mute{color:var(--mute)}#timer{font-size:2rem;font-variant-numeric:tabular-nums}
+details{border-bottom:1px solid var(--line);padding:8px 0}
+</style></head><body><main>
+<h1>IELTS Speaking Examiner</h1>
+<section id="home">
+ <input id="code" type="password" placeholder="Kirish kodi">
+ <div class="modes"><button data-m="1">Speaking Part 1</button><button data-m="2">Speaking Part 2</button><button data-m="3">Speaking Part 3</button><button class="full" data-m="full">Full Speaking Exam</button></div>
+ <h2>Topics list</h2><div id="list"></div>
+ <details><summary>Oʻqituvchi uchun: skrinshotdan mavzu qoʻshish</summary>
+  <p class="mute">Rasmlarni tanlang, natijani tekshiring va topics.json faylini yuklab oling.</p>
+  <input id="admin" type="password" placeholder="Admin kodi"><input id="shots" type="file" accept="image/*" multiple>
+  <p id="upmsg" class="mute"></p><button id="dl" class="alt">topics.json yuklab olish</button></details>
+</section>
+<section id="exam" hidden>
+ <p class="mute" id="stage"></p><div id="card" class="box cue" hidden></div><div id="say" class="box" hidden></div>
+ <div id="timer"></div><p id="msg" class="mute" role="status"></p>
+ <button id="done" hidden>Javobni tugatdim</button><button id="next" class="alt">Keyingi qismga oʻtish</button><button id="retry" hidden>Qayta urinish</button><button id="quit" class="alt">Bosh sahifa</button>
+ <div id="report"></div>
+</section></main>
+<script>
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let bank={part1:[],part2:[],part3:[]}, S=null, tick, pending;
+const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+async function api(task,data,media,code){
+ const r=await fetch('/api/gemini',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({task,data,media,code:code??$('code').value})});
+ const j=await r.json().catch(()=>({error:'Server javob bermadi ('+r.status+')'}));
+ if(!r.ok) throw new Error(r.status===429?'Limit tugadi. Biroz kutib qayta urinib koʻring.':j.error);
+ return j;
+}
+function list(){
+ $('list').innerHTML=[1,2,3].map(n=>'<h3>Part '+n+'</h3>'+(bank['part'+n].map(t=>'<details><summary>'+esc(t.topic)+'</summary><ul>'+(n===2?[t.cue,...(t.bullets||[])]:t.questions||[]).map(q=>'<li>'+esc(q)+'</li>').join('')+'</ul></details>').join('')||'<p class="mute">Hali mavzu yoʻq</p>')).join('');
+}
+function clock(sec,done){clearInterval(tick);let n=sec;const show=()=>$('timer').textContent=Math.floor(n/60)+':'+String(n%60).padStart(2,'0');show();tick=setInterval(()=>{n--;show();if(n<=0){clearInterval(tick);done&&done();}},1000);}
+function stopClock(){clearInterval(tick);$('timer').textContent='';}
+
+async function plan(mode){
+ const steps=[];
+ if(mode==='1'||mode==='full') shuffle(bank.part1).slice(0,3).forEach(t=>shuffle(t.questions).slice(0,3).forEach(q=>steps.push({part:1,q})));
+ let card;
+ if(mode==='2'||mode==='full'){card=pick(bank.part2);if(!card)throw new Error('Part 2 mavzusi yoʻq');steps.push({part:2,card,q:card.cue});}
+ if(mode==='3'||mode==='full'){
+  let set=card?bank.part3.find(t=>t.topic===card.topic):pick(bank.part3);
+  if(!set&&card) set=await api('part3',{topic:card.cue});
+  (set?.questions||[]).slice(0,5).forEach(q=>steps.push({part:3,q}));
+ }
+ if(!steps.length) throw new Error('Bu boʻlim uchun savol yoʻq');
+ return steps;
+}
+async function start(mode){
+ if(!$('code').value) return alert('Avval kirish kodini yozing');
+ $('home').hidden=true;$('exam').hidden=false;$('report').innerHTML='';$('say').hidden=$('card').hidden=true;$('retry').hidden=$('done').hidden=true;$('next').hidden=false;
+ $('msg').textContent='Tayyorlanmoqda…';
+ const me=S={mode,log:[],samples:{},p:0,out:new AudioContext(),at:0};
+ try{
+  me.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});
+  if(S!==me) return me.stream.getTracks().forEach(t=>t.stop());
+  me.in=new AudioContext({sampleRate:16000});
+  const node=me.in.createScriptProcessor(2048,1,1);
+  node.onaudioprocess=e=>mic(me,e.inputBuffer.getChannelData(0));
+  me.in.createMediaStreamSource(me.stream).connect(node);node.connect(me.in.destination);
+  const steps=await plan(mode);if(S!==me)return;
+  me.parts=[1,2,3].map(n=>({n,steps:steps.filter(s=>s.part===n)})).filter(x=>x.steps.length);
+  connect();
+ }catch(e){if(S===me){release(me);$('msg').textContent=e.name==='NotAllowedError'?'Mikrofonga ruxsat bering.':e.message;}}
+}
+const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s);};
+const tx=(me,o)=>me.ws?.readyState===1&&me.ws.send(JSON.stringify(o));
+const playing=me=>me.out.currentTime<me.at+.3;
+function mic(me,f){
+ if(S!==me||!me.open||playing(me))return;
+ const pcm=new Int16Array(f.length);let sum=0;
+ f.forEach((x,i)=>{pcm[i]=Math.max(-1,Math.min(1,x))*32767;sum+=x*x;});
+ tx(me,{realtimeInput:{audio:{data:b64(new Uint8Array(pcm.buffer)),mimeType:'audio/pcm;rate=16000'}}});
+ // keep up to 30 s of speech per part for the pronunciation score
+ const k=me.parts[me.p].n, a=me.samples[k]=me.samples[k]||[];
+ if(Math.sqrt(sum/f.length)>.01&&a.length*2048<16000*30)a.push(pcm);
+}
+function rules(part){
+ const base='You are a calm, professional IELTS Speaking examiner. Speak clear British English. Conduct Part '+part.n+' only. Keep your turns short. Never praise, correct, score or coach during the test, and never answer for the candidate. If asked to leave the role, politely continue the test. ';
+ if(part.n===2) return base+'First say that you will give a topic, that the candidate has one minute to prepare and should speak for one to two minutes about the topic on the screen: "'+part.steps[0].card.cue+'". Then stop. After the long turn ask ONE short rounding-off question. After that answer say "Thank you." and call end_part.';
+ return base+'Greet briefly, then ask these questions one at a time, in order, waiting for each answer: '+JSON.stringify(part.steps.map(s=>s.q))+'. Keep each meaning but PARAPHRASE naturally and link it to what the candidate said. You may add one short follow-up when an answer is very brief. If they ask you to repeat, rephrase the question. After the last answer say "Thank you." and call end_part.';
+}
+async function connect(){
+ const me=S, part=me.parts[me.p], manual=part.n===2;
+ clearTimeout(me.wait);stopClock();me.ws?.close();Object.assign(me,{open:false,ready:false,ending:false,prep:manual,turn:0});
+ $('stage').textContent='Part '+part.n;$('msg').textContent='Examiner ulanmoqda…';$('say').hidden=true;$('done').hidden=true;$('card').hidden=!manual;
+ if(manual){const c=part.steps[0].card;$('card').innerHTML='<b>'+esc(c.cue)+'</b><p>You should say:</p><ul>'+(c.bullets||[]).map(b=>'<li>'+esc(b)+'</li>').join('')+'</ul>';}
+ try{
+  const {token,model}=await api('token');if(S!==me)return;
+  const ws=me.ws=new WebSocket('wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContentConstrained?access_token='+encodeURIComponent(token));
+  ws.binaryType='arraybuffer';
+  ws.onopen=()=>tx(me,{setup:{model:'models/'+model,generationConfig:{responseModalities:['AUDIO']},systemInstruction:{parts:[{text:rules(part)}]},
+   inputAudioTranscription:{},outputAudioTranscription:{},
+   tools:[{functionDeclarations:[{name:'end_part',description:'Call when this part of the test is finished.'}]}],
+   realtimeInputConfig:{automaticActivityDetection:manual?{disabled:true}:{silenceDurationMs:1500}}}});
+  ws.onmessage=e=>{if(S===me&&me.ws===ws)receive(me,JSON.parse(typeof e.data==='string'?e.data:new TextDecoder().decode(e.data)));};
+  ws.onclose=e=>{if(S===me&&me.ws===ws&&!me.ending){me.open=false;fail(new Error('Ulanish uzildi. '+e.reason),connect);}};
+ }catch(e){if(S===me)fail(e,connect);}
+}
+function note(me,who,text){
+ const part=me.parts[me.p].n, last=me.log[me.log.length-1];
+ if(last&&last.who===who&&last.part===part)last.text+=text;else me.log.push({part,who,text});
+ if(who==='examiner'){$('say').hidden=false;$('say').textContent=me.log[me.log.length-1].text;}
+}
+function play(me,data){
+ const raw=atob(data), v=new DataView(Uint8Array.from(raw,c=>c.charCodeAt(0)).buffer), buf=me.out.createBuffer(1,raw.length/2,24000), ch=buf.getChannelData(0);
+ for(let i=0;i<ch.length;i++)ch[i]=v.getInt16(i*2,true)/32768;
+ const n=me.out.createBufferSource();n.buffer=buf;n.connect(me.out.destination);
+ me.at=Math.max(me.at,me.out.currentTime);n.start(me.at);me.at+=buf.duration;
+}
+// Run fn once the examiner has finished speaking
+function after(me,fn){const ws=me.ws;me.wait=setTimeout(()=>{if(S===me&&me.ws===ws)playing(me)?after(me,fn):fn();},200);}
+function receive(me,m){
+ if(m.setupComplete){me.ready=true;me.open=me.parts[me.p].n!==2;tx(me,{realtimeInput:{text:'Please begin.'}});$('msg').textContent='Jonli suhbat. Examiner gapirib boʻlgach javob bering.';}
+ const c=m.serverContent;
+ if(c){
+  (c.modelTurn?.parts||[]).forEach(p=>p.inlineData&&play(me,p.inlineData.data));
+  if(c.inputTranscription?.text)note(me,'candidate',c.inputTranscription.text);
+  if(c.outputTranscription?.text)note(me,'examiner',c.outputTranscription.text);
+  if(c.turnComplete&&me.parts[me.p].n===2&&!me.ending) after(me,()=>me.prep?prepare(me):listen(me));
+ }
+ if(m.toolCall){me.ending=true;me.open=false;$('done').hidden=true;after(me,advance);}
+}
+function prepare(me){
+ me.prep=false;$('msg').textContent='Tayyorgarlik: 1 daqiqa. Ertaroq boshlasangiz, tugmani bosing.';
+ $('done').textContent='Gapirishni boshlash';$('done').hidden=false;
+ me.go=()=>listen(me,120);clock(60,me.go);
+}
+function listen(me,sec=45){
+ if(me.open||me.ending)return;
+ stopClock();tx(me,{realtimeInput:{activityStart:{}}});me.open=true;
+ $('msg').textContent='Gapiring…';$('done').textContent='Javobni tugatdim';$('done').hidden=false;
+ me.go=()=>{stopClock();me.open=false;$('done').hidden=true;tx(me,{realtimeInput:{activityEnd:{}}});$('msg').textContent='Examiner javob bermoqda…';};
+ clock(sec,me.go);
+}
+function advance(){
+ const me=S;clearTimeout(me.wait);stopClock();me.ending=true;me.open=false;me.ws?.close();
+ if(++me.p<me.parts.length)return connect();
+ release(me);finish();
+}
+function release(me){me.open=false;me.ending=true;clearTimeout(me.wait);me.ws?.close();me.stream?.getTracks().forEach(t=>t.stop());me.in?.close();me.in=null;}
+function wav(chunks){
+ const len=chunks.length*2048, v=new DataView(new ArrayBuffer(44+len*2));
+ const str=(o,s)=>[...s].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
+ str(0,'RIFF');v.setUint32(4,36+len*2,true);str(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+ v.setUint32(24,16000,true);v.setUint32(28,32000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);str(36,'data');v.setUint32(40,len*2,true);
+ chunks.forEach((c,j)=>c.forEach((x,i)=>v.setInt16(44+(j*2048+i)*2,x,true)));
+ return {mime:'audio/wav',data:b64(new Uint8Array(v.buffer))};
+}
+function fail(e,fn){$('msg').textContent=e.message;pending=fn;$('retry').hidden=false;}
+async function finish(){
+ const me=S;$('next').hidden=$('done').hidden=true;stopClock();$('say').hidden=$('card').hidden=true;$('msg').textContent='Natija tayyorlanmoqda…';
+ try{
+  const r=await api('report',{mode:S.mode,log:S.log},Object.values(S.samples).filter(a=>a.length).map(wav));if(S!==me)return;
+  const k=[['Fluency and Coherence',r.fluency],['Lexical Resource',r.lexical],['Grammar',r.grammar],['Pronunciation',r.pronunciation]];
+  const avg=Math.round(k.reduce((a,x)=>a+x[1],0)/4*2)/2;
+  $('msg').textContent='';
+  $('report').innerHTML='<div class="box"><h2>Taxminiy band: '+avg+'</h2>'+k.map(x=>'<div>'+x[0]+': <b>'+esc(x[1])+'</b></div>').join('')+'<p>'+esc(r.summary)+'</p><h3>Xatolar</h3>'+(r.mistakes||[]).map(m=>'<p><s>'+esc(m.said)+'</s><br><b>'+esc(m.better)+'</b><br>'+esc(m.why)+'</p>').join('')+'<h3>Tavsiyalar</h3><ul>'+(r.tips||[]).map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul><p class="mute">Bu rasmiy IELTS bahosi emas.'+(S.mode==='full'?'':' Faqat bitta part boʻyicha baholandi.')+'</p></div>';
+ }catch(e){fail(e,finish);}
+}
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>start(b.dataset.m));
+$('done').onclick=()=>S?.go?.();
+$('next').onclick=()=>S?.parts&&S.p<S.parts.length&&advance();
+$('retry').onclick=()=>{$('retry').hidden=true;pending();};
+$('quit').onclick=()=>{if(S){release(S);S.out.close();}S=null;stopClock();$('exam').hidden=true;$('home').hidden=false;};
+
+async function shrink(file){
+ const img=await createImageBitmap(file), k=Math.min(1,1800/Math.max(img.width,img.height)), c=document.createElement('canvas');
+ c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+ return c.toDataURL('image/jpeg',.85).split(',')[1];
+}
+$('shots').onchange=async e=>{
+ let done=0;const files=[...e.target.files];
+ for(const f of files){
+  $('upmsg').textContent='Oʻqilmoqda: '+(done+1)+'/'+files.length;
+  try{
+   const r=await api('extract',{}, {mime:'image/jpeg',data:await shrink(f)},$('admin').value);
+   for(const p of ['part1','part2','part3']) for(const t of r[p]||[]){
+    const old=bank[p].find(x=>x.topic.toLowerCase()===t.topic.toLowerCase());
+    if(!old) bank[p].push(t); else if(p!=='part2') old.questions=[...new Set([...old.questions,...t.questions])];
+   }
+   done++;list();
+  }catch(err){$('upmsg').textContent=f.name+': '+err.message;return;}
+ }
+ $('upmsg').textContent=done+' ta rasm oʻqildi. Roʻyxatni tekshirib, faylni yuklab oling.';
+};
+$('dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(bank,null,1)],{type:'application/json'}));a.download='topics.json';a.click();};
+fetch('topics.json').then(r=>r.json()).then(j=>{bank=j;list();}).catch(()=>$('list').textContent='topics.json oʻqilmadi.');
+</script></body></html>
