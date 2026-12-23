@@ -1,9 +1,1 @@
-{
- "part1":[
-  {"topic":"Hometown","questions":["Where is your hometown?","What do you like most about it?","Has it changed much in recent years?"]},
-  {"topic":"Studies","questions":["What are you studying?","Why did you choose that subject?","What do you find difficult about it?"]},
-  {"topic":"Free time","questions":["What do you do in your free time?","Do you prefer to relax alone or with others?","Is there a new hobby you would like to try?"]}
- ],
- "part2":[{"topic":"A useful skill","cue":"Describe a useful skill you have learned.","bullets":["what the skill is","how you learned it","how long it took","and explain why it is useful to you"]}],
- "part3":[{"topic":"A useful skill","questions":["What skills are most important for young people today?","Should schools teach more practical skills?","How has technology changed the way people learn?","Are some people naturally better at learning?"]}]
-}
+{"part1":[],"part2":[],"part3":[]}
