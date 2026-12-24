@@ -1,1 +1,1729 @@
-{"part1":[],"part2":[],"part3":[]}
+{
+  "part1": [
+    {
+      "topic": "Street markets",
+      "questions": [
+        "What do street markets sell?",
+        "What do people usually buy at street markets?",
+        "Are there many street markets in your country?",
+        "What is the difference between street markets and supermarkets?",
+        "Do you prefer shopping in a shopping mall or at a street market?",
+        "Do many people go to street markets in your country?",
+        "Do you like going to street markets?"
+      ]
+    },
+    {
+      "topic": "Travelling",
+      "questions": [
+        "Do you like traveling?",
+        "Do you like travelling long distances?",
+        "Would you like to travel long distances more often in the future?",
+        "Do you often travel by plane?"
+      ]
+    },
+    {
+      "topic": "Collecting things",
+      "questions": [
+        "Do you collect things?",
+        "What items are considered collectibles in your country?",
+        "Is collecting a popular pastime in your country?",
+        "Do a lot of people in your country collect things?",
+        "Why do people like collecting?",
+        "What are the benefits of collecting?"
+      ]
+    },
+    {
+      "topic": "Computers and tablets",
+      "questions": [
+        "Is it difficult for you to use a computer?",
+        "Who taught you how to use a computer?",
+        "When was the first time you used a computer?",
+        "How often do you use a computer?",
+        "What do you usually use your computer for?",
+        "What kinds of computers are popular in your country?"
+      ]
+    },
+    {
+      "topic": "Shoes",
+      "questions": [
+        "How often do you buy shoes?",
+        "How much money do you usually spend on shoes?",
+        "Have you ever bought shoes online?",
+        "Do you like to wear shoes that are comfortable or good-looking?",
+        "Do people like to wear shoes that are comfortable or good-looking?",
+        "What is your favourite type of shoes?",
+        "Why do some people have too many shoes?"
+      ]
+    },
+    {
+      "topic": "Recycling and rubbish",
+      "questions": [
+        "Can you name products or materials that are commonly recycled?",
+        "Do you always try to recycle things like paper and plastic?",
+        "How do you feel when you see rubbish in the streets?",
+        "Why have people's attitudes towards recycling changed over the last several years?",
+        "Do you think recycling is important?"
+      ]
+    },
+    {
+      "topic": "Politeness",
+      "questions": [
+        "Who taught you to be polite?",
+        "How do people in your country show politeness?",
+        "What rules of politeness have changed in your country since 10 or 20 years ago?"
+      ]
+    },
+    {
+      "topic": "Names",
+      "questions": [
+        "Is it difficult for you to remember people's names?",
+        "How do you remember people's names?",
+        "How do you feel when people can't remember your name?",
+        "Do you often forget people's names?"
+      ]
+    },
+    {
+      "topic": "Being bored",
+      "questions": [
+        "Do you ever (often) get bored?",
+        "When would you feel bored?",
+        "Do you think school is boring?",
+        "What things are boring to you?",
+        "What do you do when you feel bored?",
+        "Do you feel more bored than when you were young?"
+      ]
+    },
+    {
+      "topic": "Advertising",
+      "questions": [
+        "Have you ever bought something because of an advertisement?",
+        "Do you often see advertisements when you are on your phone or computer?",
+        "Is there an advertisement that made an impression on you when you were a child?",
+        "Do you see a lot of advertising on trains or other transport?",
+        "Do you like advertisements?",
+        "What kind of advertising do you like?"
+      ]
+    },
+    {
+      "topic": "Friends",
+      "questions": [
+        "Is there a difference between where you meet friends now and where you used to meet them in the past?",
+        "Why are some places suitable for meeting while others are not?",
+        "Do you prefer to spend time with one friend or with a group of friends?",
+        "Would you invite friends to your home?",
+        "How important are friends to you?",
+        "Do you often go out with your friends?"
+      ]
+    },
+    {
+      "topic": "Being tired",
+      "questions": [
+        "Do you often feel tired?",
+        "When would you feel tired?",
+        "What do you do when you feel tired?",
+        "When you feel tired, do you still go out with your friends?"
+      ]
+    },
+    {
+      "topic": "Fruit and vegetables",
+      "questions": [
+        "How often do you eat fruit and vegetables?",
+        "Where do you usually buy fruit and vegetables?",
+        "What kind of fruits and vegetables do you dislike?",
+        "Were there any fruits or vegetables you disliked as a child?",
+        "Do people in your country like growing vegetables?"
+      ]
+    },
+    {
+      "topic": "Paper",
+      "questions": [
+        "Have you ever made any crafts out of paper?",
+        "What did you like to do with paper as a child?",
+        "Do you still write letters by hand?",
+        "Do you carry paper and pens with you when you go out?"
+      ]
+    },
+    {
+      "topic": "Secondary school",
+      "questions": [
+        "Do you remember your first day at secondary school?",
+        "Were there any subjects that you found difficult at secondary school?",
+        "What was your favourite subject at secondary school?",
+        "Is there anything you miss about your secondary school?"
+      ]
+    },
+    {
+      "topic": "Lost and found",
+      "questions": [
+        "What would you do if you found something someone else had lost?",
+        "Do you report lost items to the police if you find them?",
+        "Have you ever lost anything?",
+        "Would you post on social media if you lost something?",
+        "Have you ever lost your keys?"
+      ]
+    },
+    {
+      "topic": "Opportunities",
+      "questions": [
+        "Did you have any opportunities to take part in new activities as a child?",
+        "Should people try as many different things as they can?",
+        "Do you like taking advantage of new opportunities?",
+        "Do you often get new opportunities?"
+      ]
+    },
+    {
+      "topic": "Teachers",
+      "questions": [
+        "Would you like to be a teacher?",
+        "Do you think you could be a teacher?",
+        "Did (Do) you have a favourite teacher?",
+        "How does this teacher help you?",
+        "How has your favourite teacher helped you?"
+      ]
+    },
+    {
+      "topic": "Social media",
+      "questions": [
+        "Do you think you spend too much time on social media?",
+        "What do people often do on social media?"
+      ]
+    },
+    {
+      "topic": "Dreams and ambitions",
+      "questions": [
+        "What is your dream job?",
+        "What was your dream when you were a child?",
+        "Are you the kind of person who sticks to dreams?",
+        "Do you think you are an ambitious person?",
+        "Are you an ambitious person?"
+      ]
+    },
+    {
+      "topic": "Mirrors",
+      "questions": [
+        "Would you use mirrors to decorate your room?",
+        "Do you usually take a mirror with you?",
+        "How often do you use a mirror?",
+        "Do you like looking at yourself in a mirror?",
+        "Have you ever bought a mirror?",
+        "Do you use a mirror before buying clothing?",
+        "What functions does a mirror have?"
+      ]
+    },
+    {
+      "topic": "Music",
+      "questions": [
+        "Do you prefer sad or happy music?",
+        "Does happy music make you feel more excited?"
+      ]
+    },
+    {
+      "topic": "Tidiness",
+      "questions": [
+        "Would you say you are a tidy person?",
+        "Do you like to keep things tidy?",
+        "Did you use to keep your room tidy as a child?",
+        "How do you keep things tidy?",
+        "Do you think it is possible for people to be tidy all the time?"
+      ]
+    },
+    {
+      "topic": "Websites",
+      "questions": [
+        "What kinds of websites do you often visit?",
+        "What kinds of websites are popular in your country?",
+        "What is your favourite website?",
+        "Are there any changes to the websites you often visit?"
+      ]
+    },
+    {
+      "topic": "Watches",
+      "questions": [
+        "Do you like to wear watches?",
+        "Do you think a watch is important for you?",
+        "Have you ever received a watch as a gift?",
+        "Why do people like expensive watches?"
+      ]
+    },
+    {
+      "topic": "Shopping",
+      "questions": [
+        "Do you like shopping?",
+        "How often do you go shopping?",
+        "Do you compare prices when you shop?",
+        "Is it difficult for you to make choices when you shop?"
+      ]
+    },
+    {
+      "topic": "Parks",
+      "questions": [
+        "Do you like to go to parks?",
+        "When was the last time you went to the park?",
+        "Do people in your country often go to parks?"
+      ]
+    },
+    {
+      "topic": "Science",
+      "questions": [
+        "Do you like science?",
+        "Did you like science classes when you were young?"
+      ]
+    },
+    {
+      "topic": "Outer space and stars",
+      "questions": [
+        "Do you want to travel in the outer space?",
+        "What would you do if you had an opportunity?",
+        "Do you think it's necessary to see other planets?",
+        "Are you interested in films about outer space and stars?",
+        "Do you like science fiction movies?",
+        "Have you ever taken a course about stars?",
+        "Is it important to study stars?"
+      ]
+    },
+    {
+      "topic": "Headphones",
+      "questions": [
+        "Do you use headphones?",
+        "In what situations would you use headphones?",
+        "What type of headphones do you use?",
+        "In what situations would you NOT use headphones?"
+      ]
+    },
+    {
+      "topic": "Singing",
+      "questions": [
+        "Do you think singing can bring happiness to people?"
+      ]
+    },
+    {
+      "topic": "Art",
+      "questions": [
+        "Do you like modern art or traditional art?",
+        "Do you like art?",
+        "Have you ever visited an art gallery?",
+        "Do you think it would be interesting for you to be an artist?"
+      ]
+    },
+    {
+      "topic": "Clothes",
+      "questions": [
+        "Do you usually wear T-shirts?",
+        "Do you like wearing T-shirts?",
+        "Do you like T-shirts with pictures and prints?",
+        "What colour clothes do you like to wear?",
+        "What are the differences between men and women's preference in colour?",
+        "What kind of clothes do you like to wear?",
+        "What kind of clothes do you never wear?"
+      ]
+    },
+    {
+      "topic": "Jokes",
+      "questions": [
+        "Are you good at telling jokes?",
+        "Do your friends like to tell jokes?",
+        "Do you like to watch comedies?"
+      ]
+    },
+    {
+      "topic": "Morning routines",
+      "questions": [
+        "What is your morning routine?",
+        "Do you spend your mornings doing the same things on both weekends and weekdays?",
+        "Is breakfast important?",
+        "Do you like to get up early?"
+      ]
+    },
+    {
+      "topic": "Evening time",
+      "questions": [
+        "Do you like the morning or the evening?",
+        "What do you usually do in the evening?"
+      ]
+    },
+    {
+      "topic": "History",
+      "questions": [
+        "Do you think history is important?",
+        "Do you like to learn about history?",
+        "Do you think the internet is a good place to learn about history?"
+      ]
+    },
+    {
+      "topic": "Old buildings",
+      "questions": [
+        "Do you prefer living in an old building or a modern house?",
+        "Should old buildings be preserved?",
+        "Are there any old buildings you want to see in the future?",
+        "What aspect of culture do old buildings reflect?",
+        "How do old buildings affect the appearance of a place?"
+      ]
+    },
+    {
+      "topic": "Films",
+      "questions": [
+        "What kinds of movies do you like best?",
+        "How often do you go to a cinema to watch a movie?",
+        "Did you usually go to the cinema when you were a kid?",
+        "What was the first film that you watched?",
+        "Do you like to watch movies alone or with your friends?",
+        "Do you like to go to the cinema with your friends?",
+        "Do you prefer foreign films or films made in your country?"
+      ]
+    },
+    {
+      "topic": "Sports programs",
+      "questions": [
+        "Do you like watching sports programs on TV?",
+        "Who do you like to watch live sports games with?"
+      ]
+    }
+  ],
+  "part2": [
+    {
+      "topic": "Course that impressed you",
+      "cue": "Describe a course that impressed you",
+      "bullets": [
+        "what the course was about",
+        "where you took the course",
+        "what you did during the course",
+        "why it impressed you"
+      ]
+    },
+    {
+      "topic": "Noisy place",
+      "cue": "Describe a time you went to a crowded place",
+      "bullets": [
+        "what place it was",
+        "when you went there",
+        "who you went with",
+        "what people do there",
+        "why you liked or disliked it"
+      ]
+    },
+    {
+      "topic": "Good service",
+      "cue": "Describe an occasion when you received good service from a company or shop",
+      "bullets": [
+        "what company or business it was and what this company does",
+        "what the service was and who helped you",
+        "where you received this good service",
+        "why you think it was good service"
+      ]
+    },
+    {
+      "topic": "Something you saved for",
+      "cue": "Describe something that you saved money to buy",
+      "bullets": [
+        "what it was",
+        "how long it took you to save enough money to buy it",
+        "why you wanted to buy this thing",
+        "how you felt when you bought it"
+      ]
+    },
+    {
+      "topic": "Skill you learned in childhood",
+      "cue": "Describe a person who taught you a skill when you were a child",
+      "bullets": [
+        "who the person was",
+        "what skills they taught you",
+        "how they taught you",
+        "why you think it is important"
+      ]
+    },
+    {
+      "topic": "Crowded place",
+      "cue": "Describe a time you went to a crowded place",
+      "bullets": [
+        "what place it was",
+        "when you went there",
+        "who you went with",
+        "what people do there",
+        "why you liked or disliked it"
+      ]
+    },
+    {
+      "topic": "Waste of time",
+      "cue": "Describe an activity you usually do that wastes your time",
+      "bullets": [
+        "what it is",
+        "when you do it",
+        "why you do it",
+        "why you think it wastes your time"
+      ]
+    },
+    {
+      "topic": "Your least favourite movie",
+      "cue": "Describe your least favourite movie",
+      "bullets": [
+        "what it was",
+        "why you decided to watch it",
+        "why it made you disappointed"
+      ]
+    },
+    {
+      "topic": "Trip you often take but dislike",
+      "cue": "Describe a short journey that you often take but dislike",
+      "bullets": [
+        "where you go",
+        "how often you do this",
+        "when you do this",
+        "why you dislike it"
+      ]
+    },
+    {
+      "topic": "Person who taught you a skill",
+      "cue": "Describe a person who taught you a skill",
+      "bullets": [
+        "who this person is",
+        "what this person taught you",
+        "how they taught you",
+        "why you think it was important"
+      ]
+    },
+    {
+      "topic": "Old person",
+      "cue": "Describe an older person you admire",
+      "bullets": [
+        "who this person is",
+        "how you know this person",
+        "what you like to do together",
+        "how you feel about this person"
+      ]
+    },
+    {
+      "topic": "Person who is good at making things by hand",
+      "cue": "Describe a person who is good at making things by hand",
+      "bullets": [
+        "who this person is",
+        "how you know this person",
+        "what talent this person posseses",
+        "why you admire this person"
+      ]
+    },
+    {
+      "topic": "Enjoyable evening with friends",
+      "cue": "Describe an enjoyable evening you had with your friends",
+      "bullets": [
+        "who organised this dinner, where you had it",
+        "what you talked about during the meal",
+        "what you ate and drank",
+        "why you had this meal with your friends"
+      ]
+    },
+    {
+      "topic": "Sports person you admire",
+      "cue": "Describe a sports person you admire",
+      "bullets": [
+        "who this person is",
+        "what this person has achieved",
+        "how you know about this person",
+        "explain why you like this person"
+      ]
+    },
+    {
+      "topic": "Person famous in your local area",
+      "cue": "Describe a person famous in your local area",
+      "bullets": [
+        "who this person is",
+        "what this person does",
+        "why this person is popular",
+        "how you feel about this person"
+      ]
+    },
+    {
+      "topic": "Losing something important",
+      "cue": "Describe an occasion when you lost something",
+      "bullets": [
+        "what it was and why it was important",
+        "when and where you lost it",
+        "how you felt after losing it"
+      ]
+    },
+    {
+      "topic": "Something you do that saves your time",
+      "cue": "Describe something you do that helps you save your time",
+      "bullets": [
+        "what it is",
+        "when you do it",
+        "how you feel when you do this",
+        "how it helps you"
+      ]
+    },
+    {
+      "topic": "Something you weren't interested in",
+      "cue": "Describe a time when someone talked about something you were not interested in but you kept listening",
+      "bullets": [
+        "who this person is",
+        "what this person talked about",
+        "why you kept listening",
+        "how you felt about the experience"
+      ]
+    },
+    {
+      "topic": "Book that made you happy",
+      "cue": "Describe a book you read that made you happy",
+      "bullets": [
+        "what the book is and what it is about",
+        "why you read it",
+        "why you find it exciting"
+      ]
+    },
+    {
+      "topic": "Helping someone",
+      "cue": "Describe a situation when you helped someone",
+      "bullets": [
+        "what the situation was",
+        "who the person was",
+        "how you helped them",
+        "how you felt after helping them"
+      ]
+    },
+    {
+      "topic": "Happy person",
+      "cue": "Describe a happy person you know",
+      "bullets": [
+        "who this person is",
+        "what this person is like",
+        "how this person shows happiness",
+        "why you think this person is happy"
+      ]
+    },
+    {
+      "topic": "Person who has healthy habits",
+      "cue": "Describe a person you know who has healthy habits and a healthy daily routine",
+      "bullets": [
+        "who this person is",
+        "how you got to know each other",
+        "what this person does to keep this lifestyle",
+        "how you feel about this person"
+      ]
+    },
+    {
+      "topic": "Very organized person",
+      "cue": "Describe a person you know who is very organized",
+      "bullets": [
+        "who this person is",
+        "what this person does to stay organized",
+        "in what situations you notice this",
+        "why you think being organized is important to them"
+      ]
+    },
+    {
+      "topic": "Person who loves history",
+      "cue": "Describe a person who learns history and loves history",
+      "bullets": [
+        "who this person is",
+        "how this person learns history",
+        "why this person loves history",
+        "how you feel about this person"
+      ]
+    },
+    {
+      "topic": "Party that impressed you",
+      "cue": "Describe a party for a special event that impressed you a lot",
+      "bullets": [
+        "when and where it was held",
+        "what the party was held for",
+        "how many people attended it",
+        "why it impressed you a lot"
+      ]
+    },
+    {
+      "topic": "Public building you enjoy visiting",
+      "cue": "Describe a public building you enjoy visiting (e.g. a library, a shopping mall, a sports hall, etc.)",
+      "bullets": [
+        "where it is",
+        "how you knew it",
+        "what it looks like",
+        "why you enjoy visiting it"
+      ]
+    },
+    {
+      "topic": "Person who likes taking photos",
+      "cue": "Describe a person you know who really likes taking photos",
+      "bullets": [
+        "who the person is",
+        "when and how you got to know this person",
+        "where this person takes photos",
+        "how you feel about this person"
+      ]
+    },
+    {
+      "topic": "Natural place in your city",
+      "cue": "Describe a natural place in your city that you enjoy visiting",
+      "bullets": [
+        "where it is",
+        "how often you go there",
+        "who you go there with",
+        "why you enjoy visiting it"
+      ]
+    },
+    {
+      "topic": "Famous person being interviewed",
+      "cue": "Describe a time you watched a famous person being interviewed",
+      "bullets": [
+        "who the famous person was",
+        "what the interview was about",
+        "when and where you watched the interview",
+        "how you felt about the interview"
+      ]
+    },
+    {
+      "topic": "Place you'd like to visit in your free time",
+      "cue": "Describe a place you'd like to visit in your free time",
+      "bullets": [
+        "where it is",
+        "what you will do there",
+        "how long you will stay there",
+        "why you'd like to visit it"
+      ]
+    },
+    {
+      "topic": "Special cake",
+      "cue": "Describe a special cake you received",
+      "bullets": [
+        "what kind of cake it was",
+        "when you had it",
+        "who you were with",
+        "why it was special"
+      ]
+    },
+    {
+      "topic": "Tall building",
+      "cue": "Describe a tall building in your town that you like or dislike",
+      "bullets": [
+        "where this building is",
+        "what it looks like",
+        "what it is used for",
+        "explain why you like or dislike it"
+      ]
+    },
+    {
+      "topic": "Getting up early",
+      "cue": "Describe an occasion when you got up extremely early",
+      "bullets": [
+        "when this happened",
+        "what you needed to do on that day",
+        "who you were with",
+        "how you felt about getting up early on that day"
+      ]
+    },
+    {
+      "topic": "New law",
+      "cue": "Describe a new law you would like to introduce in your country",
+      "bullets": [
+        "what law it is, what changes it brings",
+        "whether it will be popular",
+        "how you came up with the new law",
+        "how you feel about it"
+      ]
+    },
+    {
+      "topic": "Person who loves to grow plants",
+      "cue": "Describe a person you know who loves to grow plants (vegetables, fruits, flowers)",
+      "bullets": [
+        "who this person is",
+        "what this person grows",
+        "where this person grows them",
+        "why this person loves to grow plants"
+      ]
+    },
+    {
+      "topic": "Childhood friend",
+      "cue": "Describe a friend from your childhood",
+      "bullets": [
+        "who this person is",
+        "how you met each other",
+        "what you did together",
+        "explain why you liked him or her"
+      ]
+    },
+    {
+      "topic": "Plan you had to change",
+      "cue": "Describe a plan you had to change",
+      "bullets": [
+        "what the plan was",
+        "why you had to change it",
+        "what the new plan was",
+        "how you felt about the change"
+      ]
+    },
+    {
+      "topic": "Food for special occasions",
+      "cue": "Describe a type of food that people eat at special events",
+      "bullets": [
+        "what the food is",
+        "why people eat it at special events",
+        "how people prepare this food",
+        "why you like this food so much"
+      ]
+    },
+    {
+      "topic": "Live sports event you watched",
+      "cue": "Describe a time when you watched a live sports event and liked it",
+      "bullets": [
+        "what the sports event was",
+        "where and when the sports event took place",
+        "why you watched it live",
+        "why you liked it live"
+      ]
+    },
+    {
+      "topic": "Place you've travelled to that you'd like to recommend to others",
+      "cue": "Describe a place you've travelled to that you'd recommend to others",
+      "bullets": [
+        "what place it was",
+        "why you went there",
+        "what you did there",
+        "how you felt about it"
+      ]
+    },
+    {
+      "topic": "Important decision you made",
+      "cue": "Describe an important decision you made",
+      "bullets": [
+        "what the decision was",
+        "how you made your decision",
+        "what the results of the decision were",
+        "why it was important"
+      ]
+    },
+    {
+      "topic": "Teamwork",
+      "cue": "Describe a time when you worked in a group",
+      "bullets": [
+        "what the team was like",
+        "why you joined it",
+        "what you did",
+        "how you felt about it"
+      ]
+    },
+    {
+      "topic": "Successful business person you know",
+      "cue": "Describe a successful business person you know",
+      "bullets": [
+        "who this person is",
+        "how you know them",
+        "what business this person does",
+        "why this person is successful"
+      ]
+    },
+    {
+      "topic": "Home you like but don't want to live in",
+      "cue": "Describe a home that you like but don't want to live in",
+      "bullets": [
+        "where it was",
+        "what it looked like",
+        "why you visited it",
+        "why you don't want to live there"
+      ]
+    },
+    {
+      "topic": "Important river",
+      "cue": "Describe an important river or lake in your country",
+      "bullets": [
+        "what river it is",
+        "what you know about it",
+        "why it is important"
+      ]
+    },
+    {
+      "topic": "Thing you did to learn a language",
+      "cue": "Describe a thing you did to learn a language",
+      "bullets": [
+        "what language you learned",
+        "what you did",
+        "how it helped you",
+        "how you felt about it"
+      ]
+    },
+    {
+      "topic": "Environmental law",
+      "cue": "Describe a law on environmental protection",
+      "bullets": [
+        "what the law is",
+        "how you first learned about it",
+        "who benefits from this law",
+        "how you feel about it"
+      ]
+    },
+    {
+      "topic": "Special day out that didn't cost a lot",
+      "cue": "Describe a special day out that didn't cost a lot",
+      "bullets": [
+        "what you did",
+        "when it was",
+        "who you were with",
+        "why it was special"
+      ]
+    },
+    {
+      "topic": "Organizing a happy event",
+      "cue": "Describe a time when you ogranized a happy event successfully",
+      "bullets": [
+        "what the event was",
+        "when and where it was",
+        "say whether it was easy or difficult",
+        "how you prepared"
+      ]
+    },
+    {
+      "topic": "Traffic jam",
+      "cue": "Describe an occasion when you got stuck in a traffic jam",
+      "bullets": [
+        "where you went",
+        "how often you do this",
+        "when you did this",
+        "why you dislike it"
+      ]
+    },
+    {
+      "topic": "Long-term goal",
+      "cue": "Describe a long-term goal you would like to achieve",
+      "bullets": [
+        "what it is",
+        "how long you have had it",
+        "how you will achieve it",
+        "why you set this goal"
+      ]
+    },
+    {
+      "topic": "Person who faced difficulties but succeeded",
+      "cue": "Describe a person who met difficulties but succeeded",
+      "bullets": [
+        "who this friend is",
+        "what the achievement was",
+        "what he or she did",
+        "why you were proud of your friend's achievement"
+      ]
+    },
+    {
+      "topic": "Technological problem",
+      "cue": "Describe a challenging technological problem you faced",
+      "bullets": [
+        "what the problem was",
+        "when and where you faced it",
+        "how challenging it was",
+        "how you solved it"
+      ]
+    },
+    {
+      "topic": "Person who helped you solve a problem",
+      "cue": "Describe a person who did something to help you solve a problem",
+      "bullets": [
+        "what the problem was",
+        "when and where you faced it",
+        "how this person solved it",
+        "how you felt about the experience"
+      ]
+    },
+    {
+      "topic": "Changing an opinion",
+      "cue": "Describe a time when you changed your opinion",
+      "bullets": [
+        "what the original opinion was",
+        "why you changed it",
+        "when it was",
+        "how you felt about it"
+      ]
+    },
+    {
+      "topic": "Message or email",
+      "cue": "Describe a time when you sent a message or an email to someone but received no reply for a long time",
+      "bullets": [
+        "who you sent it to",
+        "what it was about",
+        "whether you finally received the reply",
+        "how you felt about the experience"
+      ]
+    },
+    {
+      "topic": "Ad with a famous person in it",
+      "cue": "Describe an ad with a famous person in it",
+      "bullets": [
+        "who the person is",
+        "what the ad is about",
+        "where you can see it",
+        "how you feel about it"
+      ]
+    },
+    {
+      "topic": "Boring place",
+      "cue": "Describe a boring place",
+      "bullets": [
+        "what place it is",
+        "who you went there with",
+        "what you did there",
+        "why you think it's boring"
+      ]
+    },
+    {
+      "topic": "Interesting video",
+      "cue": "Describe an interesting video",
+      "bullets": [
+        "what it is about",
+        "when and where you watched it",
+        "why you watched it",
+        "how you feel about it"
+      ]
+    },
+    {
+      "topic": "Story or book with animals in it",
+      "cue": "Describe a story or book with animals in it",
+      "bullets": [
+        "what it is about",
+        "what animals are in it",
+        "why you read it",
+        "what you think of it"
+      ]
+    },
+    {
+      "topic": "Person who wants to work in the medical field",
+      "cue": "Describe a person you know who would like to work in the medical field",
+      "bullets": [
+        "how you know them",
+        "what they would like to do",
+        "when they started to think about that",
+        "why they would like to choose this career"
+      ]
+    },
+    {
+      "topic": "Person who works in a successful company",
+      "cue": "Describe a person who works in a successful company",
+      "bullets": [
+        "who this person is",
+        "what this person does in this company",
+        "what this business does",
+        "why you think it's successful"
+      ]
+    },
+    {
+      "topic": "Local news",
+      "cue": "Describe local news that people were interested in",
+      "bullets": [
+        "what the news was",
+        "where you saw or heeard it",
+        "who was involved",
+        "why people were interested in it"
+      ]
+    },
+    {
+      "topic": "Person who is good at learning new languages",
+      "cue": "Describe a person who is good at learning and speaking new languages",
+      "bullets": [
+        "how you know this person",
+        "how this person learns new languages",
+        "how many languages this person can speak",
+        "how you feel about this person"
+      ]
+    },
+    {
+      "topic": "City you visited that you liked",
+      "cue": "Describe a city you've been to and want to visit again",
+      "bullets": [
+        "what city it was",
+        "when you went there",
+        "what you did there",
+        "why you liked it"
+      ]
+    }
+  ],
+  "part3": [
+    {
+      "topic": "Course that impressed you",
+      "questions": [
+        "What do people need to remember in their daily lives?",
+        "Which can help people remember things better, words or photos?",
+        "Do people like things of memorial significance?",
+        "Can technology help people remember things better?",
+        "Do you agree that learning history may help people understand the present?",
+        "Is it true that modern society has much to learn from the past?",
+        "Why do you think some people have better memory than others?"
+      ]
+    },
+    {
+      "topic": "Noisy place",
+      "questions": [
+        "How can people consider others' feelings when chatting in public?",
+        "How would people usually respond to noises in your country?",
+        "Is it good for children to make noise?",
+        "Should children not be allowed to make noise under any circumstances?",
+        "What type of noise do you come across in your daily life?",
+        "Where is there louder noise, in cities or in the countryside?"
+      ]
+    },
+    {
+      "topic": "Good service",
+      "questions": [
+        "Why do some people not like shopping in small shops?",
+        "What are the advantages and disadvantages of shopping at a big shopping centre?",
+        "What makes large shopping malls so popular?",
+        "What are the benefits and drawbacks of consumerism for a country's economy?",
+        "Can consumption drive economic growth?",
+        "Are small shops important?",
+        "What are the differences between shopping online and in-store?"
+      ]
+    },
+    {
+      "topic": "Something you saved for",
+      "questions": [
+        "Should parents teach their children to spend money freely or to save money?",
+        "Do you think it's easier to teach teenagers how to manage money when they are 16 or 17 years old?",
+        "Is it easier to spend money or save money?",
+        "What do people usually save money for?",
+        "Is it good and necessary to teach children to save money?",
+        "Do you think it is important to save money?",
+        "Should children learn how to"
+      ]
+    },
+    {
+      "topic": "Skill you learned in childhood",
+      "questions": [
+        "What skills should children learn before they go to school?",
+        "Do you think it is easier for children to learn new skills than for adults?",
+        "Can a child learn skills from another child?",
+        "Is it important for everyone to have a specialized skill?",
+        "What's the difference between children learning and adults learning what they have to learn?",
+        "Is it better to study in a group or individually?"
+      ]
+    },
+    {
+      "topic": "Crowded place",
+      "questions": [
+        "Is it a good trend to have more big cities?",
+        "Which cities are overcrowded in your country?",
+        "Why do people go to crowded places?",
+        "Do you think there are some people who enjoy crowded places?",
+        "Will people use bikes more or less in cities in the future?",
+        "Do you agree that in the future cities will become so crowded that they will have no green spots?"
+      ]
+    },
+    {
+      "topic": "Waste of time",
+      "questions": [
+        "How do people balance life and work?",
+        "Do you agree that having a routine gives people more time to think?",
+        "How important is it to have a daily routine?",
+        "Why do some people refuse to abide by rules?",
+        "Do you agree that social media increases pressures of modern life?",
+        "What kinds of things make people feel pressured?",
+        "Do you think a small amount of stress can be beneficial for a person?"
+      ]
+    },
+    {
+      "topic": "Your least favourite movie",
+      "questions": [
+        "Are movies more likely to help people become more creative than books?",
+        "Can movies help people better understand the cultural background of a country?",
+        "Should documentary films be completely truthful?",
+        "What kinds of movies are popular in your country?",
+        "What are the differences between watching movies at home and in a cinema?",
+        "Why do people of different ages like different types of movies?"
+      ]
+    },
+    {
+      "topic": "Trip you often take but dislike",
+      "questions": [
+        "Why do some people prefer to travel in their own country rather than going abroad?",
+        "What problems arise when lots of people travel to work at the same time?",
+        "Why do people like travelling?",
+        "Do people in your country like travelling abroad?",
+        "Why do people choose to travel or live abroad?",
+        "What are the benefits of travelling abroad?",
+        "Who likes to travel more, older people or younger people?"
+      ]
+    },
+    {
+      "topic": "Person who taught you a skill",
+      "questions": [
+        "Is it important for people to learn new skills all life long?",
+        "What age will make it difficult for people to master new skills?",
+        "Is it hard for old people to learn new skills?",
+        "How can we know what to do when we want to learn something new?",
+        "What practical skills can young people teach old people?",
+        "What skills can younger people learn from older people?",
+        "Do you think playing computer games can help people develop skills?"
+      ]
+    },
+    {
+      "topic": "Old person",
+      "questions": [
+        "What do old people usually do in their daily life?",
+        "What kinds of things do the elderly remember for a long time?",
+        "What kinds of things can young people learn from old people?",
+        "What practical skills can young people teach old people?",
+        "Do you think old people enjoy their life more these days compared with the past?",
+        "Do you think old people and young people can share interests?",
+        "What kinds of activities do old people like to do these days?"
+      ]
+    },
+    {
+      "topic": "Person who is good at making things by hand",
+      "questions": [
+        "Do children these days still like doing arts and crafts?",
+        "Does art, like music or theatre, have an impact on society?",
+        "What impact can artistic buildings have on society?",
+        "Is it good to have creative people in a team?",
+        "Have you ever had any experience with things related to AI?",
+        "Have you ever used AI-based technology?",
+        "Are art classes important in schools?"
+      ]
+    },
+    {
+      "topic": "Enjoyable evening with friends",
+      "questions": [
+        "What can we do to bring family members closer together?",
+        "Do older people prefer spending time with family or friends?",
+        "What leisure activities do old and young people prefer?",
+        "How do people spend their leisure time in your country?",
+        "What is the difference between staying with friends or family?",
+        "Do young people prefer spending time with family or with friends?",
+        "Do you think friendship is important?"
+      ]
+    },
+    {
+      "topic": "Sports person you admire",
+      "questions": [
+        "Should students have physical education and do sports at school?",
+        "What characteristics do you think an athlete should have?",
+        "Is talent important in sports?",
+        "Is it easy to identify children's talents?",
+        "Why are there so few top athletes?",
+        "What kind of sports are popular in your country?"
+      ]
+    },
+    {
+      "topic": "Person famous in your local area",
+      "questions": [
+        "Why are some students popular in school?",
+        "Is it important for a teacher to be popular?",
+        "Do you think good teachers are always popular among students?",
+        "What are the qualities of being a good teacher?",
+        "Is it easier to become popular nowadays?",
+        "Why do people want to be popular?",
+        "Why do some people become famous but not successful?"
+      ]
+    },
+    {
+      "topic": "Losing something important",
+      "questions": [
+        "What will people do when losing things?",
+        "Is it effective to offer rewards to find lost things?",
+        "What things do people often lose?",
+        "Is it easy to lose something?",
+        "What kinds of people lose things easily?",
+        "How can we avoid or reduce the possibility of losing things?",
+        "How can parents teach children to be organized?"
+      ]
+    },
+    {
+      "topic": "Something you do that saves your time",
+      "questions": [
+        "Is it necessary for children to learn time management?",
+        "What can schools do to help students learn time management?",
+        "Do you think parents should be responsible for teaching children to save time?",
+        "Is it important to manage your time efficiently?",
+        "How do people manage their time?",
+        "What can people do to spend their time efficiently?",
+        "What do people do to save time?"
+      ]
+    },
+    {
+      "topic": "Something you weren't interested in",
+      "questions": [
+        "Do most young people in your country like to talk with elderly people?",
+        "What do you think about talking with people who have different opinions?",
+        "How can a teacher tell if students are listening in class?",
+        "What would happen if the listener didn't listen carefully?",
+        "What topics do young people talk about?",
+        "How do you know if others aren't interested in your conversation?"
+      ]
+    },
+    {
+      "topic": "Book that made you happy",
+      "questions": [
+        "What's the difference between films and books?",
+        "Do you prefer book or movies?",
+        "Is it important to read a book before watching a movie version of it?",
+        "Do people read more nowadays?",
+        "How can reading help children?",
+        "Do you think parents should help their children develop the reading habit from an early age?",
+        "Do you think old people spend more time reading than young people?"
+      ]
+    },
+    {
+      "topic": "Helping someone",
+      "questions": [
+        "Should people be very kind when they help others?",
+        "What kind of advice should parents give to their children?",
+        "Should parents help their kids with their homework?",
+        "What can children help parents with?",
+        "Should children help their parents with household chores?",
+        "In your view, should children be taught to help others?",
+        "Should parents reward their children when they help others?"
+      ]
+    },
+    {
+      "topic": "Happy person",
+      "questions": [
+        "Why does buying new things make people happy?",
+        "Why do some people hide their happy feelings?",
+        "How do people express happiness in your culture?",
+        "Do you think happiness has any effect on people?",
+        "Is it good to be unhappy?",
+        "What kinds of things make people in your country happy?",
+        "Do you think money can make people happy?"
+      ]
+    },
+    {
+      "topic": "Person who has healthy habits",
+      "questions": [
+        "What things make people stressed in everyday life?",
+        "Is it hard for modern people to live a healthy lifestyle?",
+        "What can parents do to help improve their children's health awareness?",
+        "Do schools have the responsibility to provide health education?",
+        "Where can people find information about keeping healthy?",
+        "Do you think it's a good way for governments to use the power of idols to help people build health awareness?",
+        "How can media improve or influence people's knowledge"
+      ]
+    },
+    {
+      "topic": "Very organized person",
+      "questions": [
+        "Do you think it is important for managers to be well organized?",
+        "Should parents teach children to be organized?",
+        "What can people do to become more organized?",
+        "Why is it important for people to be organized?",
+        "Are organized people more likely to be successful at work or in their studies?",
+        "How can parents help children to be organized?"
+      ]
+    },
+    {
+      "topic": "Person who loves history",
+      "questions": [
+        "Do you think children should begin learning history from an early age?",
+        "At what age do you think people should begin to learn history?",
+        "How do children learn history before they attend school?",
+        "Is it important to learn how people in the past lived their lives?",
+        "Do you think people should learn ancient history before learning modern history?",
+        "Besides big historical events, what else is important when learning history?",
+        "Do you agree that learning"
+      ]
+    },
+    {
+      "topic": "Party that impressed you",
+      "questions": [
+        "When do people like to hold a party?",
+        "Do you think people nowadays prefer attending big parties or small gatherings with close friends?",
+        "Are there any differences between how young people and older people celebrate events with parties?",
+        "What special events are celebrated in your country?",
+        "Do you think it's a waste of money for governments to celebrate national events?",
+        "What festivals are the most important for people in your country?"
+      ]
+    },
+    {
+      "topic": "Public building you enjoy visiting",
+      "questions": [
+        "Why do people visit historic buildings?",
+        "Should modern buildings replace traditional buildings?",
+        "Is it hard to protect historical buildings?",
+        "Should old buildings be preserved?",
+        "Why do many people move to the countryside?",
+        "What's the difference between living in an apartment and in a house?",
+        "Who should pay for the preservation of historic buildings?"
+      ]
+    },
+    {
+      "topic": "Person who likes taking photos",
+      "questions": [
+        "Why are some people keen on taking photos?",
+        "What kind of photos do people often take?",
+        "Do you think it's ok to take photos everywhere?",
+        "What are the downsides of constantly taking photos while traveling?",
+        "Some people don't mind others walking into their shot when they're taking photos. What do you think?",
+        "When do people like taking photos?",
+        "Why do some people like to"
+      ]
+    },
+    {
+      "topic": "Natural place in your city",
+      "questions": [
+        "Do you think there should be many natural places in cities?",
+        "Do you think staying in a natural place would help change people's mood?",
+        "Which is more important, protecting the environment or developing the economy?",
+        "Do you think people should spend more time in nature?",
+        "What can governments do to encourage people to spend more time in nature?",
+        "What kind of people like to visit natural places?"
+      ]
+    },
+    {
+      "topic": "Famous person being interviewed",
+      "questions": [
+        "What kinds of things do famous people often say in an interview?",
+        "What kinds of people are frequently interviewed?",
+        "What can we do to get a job interview?",
+        "What should people do to prepare for a job interview?",
+        "Why do we need to attend interviews when applying for jobs?",
+        "What should people wear to a job interview?"
+      ]
+    },
+    {
+      "topic": "Place you'd like to visit in your free time",
+      "questions": [
+        "Why do some people prefer to travel in their own country rather than going abroad?",
+        "Some people don't like to travel abroad. Why?",
+        "Why do people choose to travel or live abroad?"
+      ]
+    },
+    {
+      "topic": "Special cake",
+      "questions": [
+        "What food do you (people in your country) eat on special occasions?",
+        "What is the difference between special food in your country and other countries?",
+        "Why do many people like to spend a lot of money on food on special days?",
+        "What do you think of people using their mobile phones during a meal?",
+        "Do you think it's good to communicate when eating with your family?",
+        "More and more people are unwilling to cook. Why is this happening?"
+      ]
+    },
+    {
+      "topic": "Tall building",
+      "questions": [
+        "What do you think buildings will be like in the future?",
+        "Which do most people prefer, living in a bungalow or in a tall building?",
+        "Why are taller and taller building being constructed nowadays?"
+      ]
+    },
+    {
+      "topic": "Getting up early",
+      "questions": [
+        "Why do people get up early?",
+        "Are there any situations when it's not good to arrive early?",
+        "Is it good to arrive early in any situation?",
+        "Why do some people stay up late at night?",
+        "Is it easy to get up early?"
+      ]
+    },
+    {
+      "topic": "New law",
+      "questions": [
+        "What kind of behaviour is considered good behaviour?",
+        "How can parents teach children to obey rules?",
+        "What are the benefits of obeying rules?",
+        "Do you think children can learn about the law outside of school?",
+        "Do people in your country usually obey the law?",
+        "What are some rules that exist in schools or workplaces in your country?"
+      ]
+    },
+    {
+      "topic": "Person who loves to grow plants",
+      "questions": [
+        "Do people in your country like to grow plants?",
+        "What are the advantages of growing plants at home?",
+        "Do people like to grow vegetables in your country?",
+        "What are the advantages of growing vegetables at home?",
+        "How do people feel when they eat vegetables that they grew on their own?"
+      ]
+    },
+    {
+      "topic": "Childhood friend",
+      "questions": [
+        "Do you still keep in touch with your friends from childhood?",
+        "What's the difference between having younger friends and older friends?",
+        "Has technology changed people's friendships? How?",
+        "What do you think of communicating via social media?",
+        "Will online social media replace face-to-face communication?",
+        "Is it necessary for kids to have some close friends?"
+      ]
+    },
+    {
+      "topic": "Plan you had to change",
+      "questions": [
+        "Do old people often change plans?",
+        "Do young people like to change plans?",
+        "What are the common reasons when people need to change plans?",
+        "How would you tell your friends if you had to change your plans?",
+        "How does technology help people make plans?",
+        "Why do parents still make plans for their children nowadays?"
+      ]
+    },
+    {
+      "topic": "Food for special occasions",
+      "questions": [
+        "What food do you eat on special occasions?",
+        "Is food now better than in the past?",
+        "Are there any differences between the food people eat today and the food people ate in the past?"
+      ]
+    },
+    {
+      "topic": "Live sports event you watched",
+      "questions": [
+        "What is the difference between watching sports events at home and at the stadium?",
+        "What are the advantages of watching sports events online?",
+        "Why does somebody dislike to watch the Olympic Games?"
+      ]
+    },
+    {
+      "topic": "Place you've travelled to that you'd like to recommend to others",
+      "questions": [
+        "What do you need to do before you travel?",
+        "What preparations should people make before going on holiday?",
+        "Where do people usually travel on holidays?",
+        "Do you think it's important to do some preparation before you travel to new places?"
+      ]
+    },
+    {
+      "topic": "Important decision you made",
+      "questions": [
+        "Do you think children sometimes have to make important decisions?",
+        "What important decisions do young people need to make after the completion of high school?",
+        "Who can children turn to for help when making a decision?",
+        "How do people make important decisions?",
+        "What are the advantages of advertising?",
+        "Do you think the influence of advertising is good?",
+        "Do you think advertisements can influence our decisions"
+      ]
+    },
+    {
+      "topic": "Teamwork",
+      "questions": [
+        "Do you prefer to work in a team or own your own?",
+        "Why do some people prefer to work on their own?",
+        "What kinds of jobs require people to work in a team?",
+        "What qualities do you think a good team member should have?"
+      ]
+    },
+    {
+      "topic": "Successful business person you know",
+      "questions": [
+        "Why do some people open their own business?",
+        "Is it better to have your own business than work for a boss?",
+        "What do you need to start a business?",
+        "Do you agree that nowadays it is easier to set up a business than in the past?",
+        "Do people in your country like to work in big companies or small companies?",
+        "What challenges and difficulties do people face when they try to have a successful small business?",
+        "What makes some companies more successful than others?"
+      ]
+    },
+    {
+      "topic": "Home you like but don't want to live in",
+      "questions": [
+        "In your country, when people visit other people in their homes, do they usually bring a gift?",
+        "What kind of houses or apartments do people prefer to buy?",
+        "What is the difference between living in the countryside and the city?",
+        "Do you prefer to live in the city or in the countryside?"
+      ]
+    },
+    {
+      "topic": "Important river",
+      "questions": [
+        "Are rivers and lakes important to a country?",
+        "Are rivers and lakes good for transport?",
+        "Do you think rivers and lakes attract tourists?",
+        "Why are rivers and lakes important to local people?",
+        "How can rivers and lakes benefit local people?",
+        "What water sports are popular in your country?",
+        "Why do people like water sports?"
+      ]
+    },
+    {
+      "topic": "Thing you did to learn a language",
+      "questions": [
+        "Which is better, to study a language alone or to study it in a group?",
+        "What are the advantages and disadvantages of learning a language?",
+        "Some people think that technology has made it unnecessary to learn languages. What do you think?",
+        "What are the difficulties of learning a new language?",
+        "What difficulties do people face when learning a language?",
+        "Why do people learn foreign languages?",
+        "Do you think learning a foreing language is important?"
+      ]
+    },
+    {
+      "topic": "Environmental law",
+      "questions": [
+        "Do you think school rules are important?",
+        "Are children unhappy with the school rules?",
+        "What are the rules people should obey at work?",
+        "What can teachers do to make students obey rules?",
+        "What are some rules that exist in schools or workplaces in your country?",
+        "What should parents do to educate children about laws?",
+        "When people break rules, how are they punished in your country?"
+      ]
+    },
+    {
+      "topic": "Special day out that didn't cost a lot",
+      "questions": [
+        "What leisure activities do old and young people prefer?",
+        "How do people spend their leisure time in your country?",
+        "How does technology affect the way people spend leisure time?",
+        "Is leisure time important for everyone?",
+        "Do you think only old people have time for leisure?"
+      ]
+    },
+    {
+      "topic": "Organizing a happy event",
+      "questions": [
+        "How can parents help children to be organized?",
+        "What factors should people consider organising events?"
+      ]
+    },
+    {
+      "topic": "Traffic jam",
+      "questions": [
+        "Would you rather be in a car or bus in a traffic jam?",
+        "What are good ways to manage traffic?",
+        "Do you think highways will help reduce traffic jams?",
+        "In what ways can we fix traffic problems?",
+        "Will there be fewer people using cars because of improved public transportation?",
+        "Will there be fewer cars if public transport is free?",
+        "What benefits does public transport bring to the world?"
+      ]
+    },
+    {
+      "topic": "Long-term goal",
+      "questions": [
+        "Why do people set goals?",
+        "Why is it important for teenagers to set goals?",
+        "Why should parents encourage children to have ambitions?",
+        "When do young children start setting goals for themselves?"
+      ]
+    },
+    {
+      "topic": "Person who faced difficulties but succeeded",
+      "questions": [
+        "How would you define success?",
+        "In general, how do people judge or, assess the success of others?",
+        "What does it take to become successful?",
+        "Why is it that some people achieve success faster?",
+        "What factors lead to success?"
+      ]
+    },
+    {
+      "topic": "Technological problem",
+      "questions": [
+        "Have you ever had any experience with things related to AI?",
+        "Have you ever used AI-based technology?"
+      ]
+    },
+    {
+      "topic": "Person who helped you solve a problem",
+      "questions": [
+        "Are people born clever or need to learn to be clever?",
+        "Why are some children more intelligent than others?",
+        "How do children become smart at school?",
+        "Do you think society needs people with different types of intelligence?",
+        "Does modern society need talents of all kinds?",
+        "Do you think smart people are happy?",
+        "Do you think smart people are happier than others?"
+      ]
+    },
+    {
+      "topic": "Changing an opinion",
+      "questions": [
+        "When do children begin to have their own ideas and opinions?",
+        "Who do children listen to more, their parents or their teachers?",
+        "Who are smart children likely to be influenced by?",
+        "Do you think children will always have ideas and opinions similar to those of their parents?",
+        "Are children's opinions influenced by their parents?",
+        "What do young people have strong opinions about?",
+        "How can teachers help children develop their ideas and opinions?"
+      ]
+    },
+    {
+      "topic": "Message or email",
+      "questions": [
+        "Why do people write letters?",
+        "Nowadays, do people prefer to write letters or emails?",
+        "On what particular occasion do you prefer to write letters?",
+        "Do you think traditional letters are a good way to send messages?"
+      ]
+    },
+    {
+      "topic": "Ad with a famous person in it",
+      "questions": [
+        "What are the advantages of advertising?",
+        "Do you think the influence of advertising is good?",
+        "Many advertisers like to use sports stars' endorsements. What are the reasons?",
+        "Which one is more effective, newspaper advertising or online advertising?",
+        "What do you think of online advertising?",
+        "What do you think of celebrity endorsement?",
+        "What factors should be taken into account while making advertisements?"
+      ]
+    },
+    {
+      "topic": "Boring place",
+      "questions": [
+        "What can people do to fight boredom?",
+        "Do you think young people get bored more quickly than old people?",
+        "Do you think having a daily routine is boring?",
+        "In what situations do people usually feel bored?",
+        "Why do some people get bored faster than others?",
+        "Some people say that it's good to feel bored sometimes. What do you think?",
+        "Do you agree that it is impossible to feel bored in our today's world?"
+      ]
+    },
+    {
+      "topic": "Interesting video",
+      "questions": [
+        "Do teachers play videos in class in your country?",
+        "Why are young people so obsessed with watching short videos?"
+      ]
+    },
+    {
+      "topic": "Story or book with animals in it",
+      "questions": [
+        "Do you agree that pets should not be kept in cities?",
+        "Should schools teach children about animals?",
+        "Why do stories and movies for children always feature animals?",
+        "Why do people like to keep pets?",
+        "What are the advantages of keeping a pet?",
+        "Do you think children love animals more than old people do?",
+        "Do you like to take care of animals?"
+      ]
+    },
+    {
+      "topic": "Person who wants to work in the medical field",
+      "questions": [
+        "Do you think being a doctor is easy or difficult?",
+        "Why do some children want to become doctors?",
+        "Do you think learning biology is interesting for children?",
+        "Do you think governments should put a large amount of money into medical research?",
+        "Do you think it is necessary to learn first aid skills?",
+        "What are the differences between the work of a doctor and that of a nurse?"
+      ]
+    },
+    {
+      "topic": "Person who works in a successful company",
+      "questions": [
+        "Is having happy workers important for the success of a company?",
+        "What are the good things about working for a big company?",
+        "What are the benefits and disadvantages of working at an international company?"
+      ]
+    },
+    {
+      "topic": "Local news",
+      "questions": [
+        "Do you think it's important to have a national identity?",
+        "How can people develop their national identity?",
+        "Why do local people like to read local news?",
+        "Why do people like local news more than international news?",
+        "How often do people in your country buy newspapers?",
+        "Do you think visual media (film, photography) is important in how news is presented?",
+        "What do you think of news on social media?"
+      ]
+    },
+    {
+      "topic": "Person who is good at learning new languages",
+      "questions": [
+        "Are there many people who can speak foreign languages in your country?",
+        "Does speaking other languages help at work?",
+        "Do people learn any languages other than English?",
+        "What can people do to learn a foreign language?",
+        "What's the best way to learn a language?",
+        "Why do people learn foreign languages?",
+        "Do you think learning a foreing language is important?"
+      ]
+    }
+  ]
+}
