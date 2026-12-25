@@ -21,10 +21,10 @@ details{border-bottom:1px solid var(--line);padding:8px 0}
  <input id="code" type="password" placeholder="Kirish kodi">
  <label for="voice">Examiner (Part 1, 2 va 3 uchun; Full examda tasodifiy tanlanadi)</label>
  <select id="voice">
-  <option value="Charon">Charon</option>
-  <option value="Puck">Puck</option>
-  <option value="Kore">Kore</option>
-  <option value="Aoede">Aoede</option>
+  <option value="Charon">James</option>
+  <option value="Puck">Oliver</option>
+  <option value="Kore">Emma</option>
+  <option value="Aoede">Sophie</option>
  </select>
  <div class="modes"><button data-m="1">Speaking Part 1</button><button data-m="2">Speaking Part 2</button><button data-m="3">Speaking Part 3</button><button class="full" data-m="full">Full Speaking Exam</button></div>
  <h2>Topics list</h2><div id="list"></div>
@@ -75,7 +75,8 @@ async function start(mode){
  if(!$('code').value) return alert('Avval kirish kodini yozing');
  $('home').hidden=true;$('exam').hidden=false;$('report').innerHTML='';$('say').hidden=$('card').hidden=true;$('retry').hidden=$('done').hidden=true;$('next').hidden=false;
  $('msg').textContent='Tayyorlanmoqda…';
- const me=S={mode,voice:mode==='full'?pick([...$('voice').options]).value:$('voice').value,log:[],samples:{},p:0,out:new AudioContext(),at:0};
+ const who=mode==='full'?pick([...$('voice').options]):$('voice').selectedOptions[0];
+ const me=S={mode,voice:who.value,name:who.text,log:[],samples:{},p:0,out:new AudioContext(),at:0};
  try{
   me.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});
   if(S!==me) return me.stream.getTracks().forEach(t=>t.stop());
@@ -112,13 +113,13 @@ function rules(part){
 async function connect(){
  const me=S, part=me.parts[me.p], manual=part.n===2;
  clearTimeout(me.wait);stopClock();me.ws?.close();Object.assign(me,{open:false,ready:false,ending:false,prep:manual,turn:0});
- $('stage').textContent='Part '+part.n+' · Examiner: '+me.voice;$('msg').textContent='Examiner ulanmoqda…';$('say').hidden=true;$('done').hidden=true;$('card').hidden=!manual;
+ $('stage').textContent='Part '+part.n+' · Examiner: '+me.name;$('msg').textContent='Examiner ulanmoqda…';$('say').hidden=true;$('done').hidden=true;$('card').hidden=!manual;
  if(manual){const c=part.steps[0].card;$('card').innerHTML='<b>'+esc(c.cue)+'</b><p>You should say:</p><ul>'+(c.bullets||[]).map(b=>'<li>'+esc(b)+'</li>').join('')+'</ul>';}
  try{
   const {token,model}=await api('token');if(S!==me)return;
   const ws=me.ws=new WebSocket('wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContentConstrained?access_token='+encodeURIComponent(token));
   ws.binaryType='arraybuffer';
-  ws.onopen=()=>tx(me,{setup:{model:'models/'+model,generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:me.voice}}}},systemInstruction:{parts:[{text:rules(part)}]},
+  ws.onopen=()=>tx(me,{setup:{model:'models/'+model,generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:me.voice}}}},systemInstruction:{parts:[{text:'Your name is '+me.name+'. '+rules(part)}]},
    inputAudioTranscription:{},outputAudioTranscription:{},
    tools:[{functionDeclarations:[{name:'end_part',description:'Call when this part of the test is finished.'}]}],
    realtimeInputConfig:{automaticActivityDetection:manual?{disabled:true}:{silenceDurationMs:1500}}}});
