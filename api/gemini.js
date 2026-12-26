@@ -30,6 +30,20 @@ module.exports = async (req, res) => {
       return res.status(200).json({ token: k.name, model: process.env.GEMINI_LIVE_MODEL || 'gemini-4-live' });
     } catch (e) { return res.status(500).json({ error: e.message }); }
   }
+  if (task === 'simli') {
+    const faces = { James: '3bad681f-1b4a-4507-bc54-fbc675c191b7', Oliver: '9fcd5739-bf66-49a5-b525-d02d7f0bc2fc', Emma: '14c60d62-6ebf-424d-b626-1f4f91c33b04', Sophie: '80459b57-2d66-4ca7-8682-59e1c649bc53' };
+    if (!process.env.SIMLI_API_KEY || !faces[data.name]) return res.status(400).json({ error: 'Simli sozlanmagan' });
+    try {
+      const t = await fetch('https://api.simli.ai/compose/token', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-simli-api-key': process.env.SIMLI_API_KEY },
+        body: JSON.stringify({ faceId: faces[data.name], handleSilence: true, maxSessionLength: 1200, maxIdleTime: 400 })
+      });
+      const k = await t.json();
+      if (!t.ok || !k.session_token) return res.status(502).json({ error: 'Simli token bermadi' });
+      return res.status(200).json({ token: k.session_token });
+    } catch (e) { return res.status(500).json({ error: e.message }); }
+  }
   if (!PROMPTS[task]) return res.status(400).json({ error: 'Nomaʼlum soʻrov' });
   const parts = [{ text: PROMPTS[task](data) }];
   for (const m of [].concat(media || [])) parts.push({ inlineData: { mimeType: m.mime, data: m.data } });
