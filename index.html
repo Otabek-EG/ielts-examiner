@@ -15,6 +15,13 @@ input[type=password]{font:inherit;padding:10px;border:1px solid var(--line);bord
 .cue{background:var(--cue);font-family:Georgia,serif}
 .mute{color:var(--mute)}#timer{font-size:2rem;font-variant-numeric:tabular-nums}
 details{border-bottom:1px solid var(--line);padding:8px 0}
+#room{position:relative;background:#111;border-radius:10px;overflow:hidden;border:3px solid transparent}
+#room.talk{border-color:#3ecf7a}#face{display:block;width:100%}
+#who,#timer{position:absolute;background:#000a;color:#fff;border-radius:5px;padding:2px 10px}
+#who{left:8px;bottom:8px}#room #timer{top:8px;right:8px;font-size:1.3rem}#timer:empty{display:none}
+#self{position:absolute;right:8px;bottom:8px;width:26%;border-radius:8px;transform:scaleX(-1)}
+.bar{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:8px}
+.eyes{animation:blink 4s infinite;transform-origin:160px 101px}@keyframes blink{96%{transform:scaleY(.1)}}
 </style></head><body><main>
 <h1>IELTS Speaking Examiner</h1>
 <section id="home">
@@ -34,10 +41,25 @@ details{border-bottom:1px solid var(--line);padding:8px 0}
   <p id="upmsg" class="mute"></p><button id="dl" class="alt">topics.json yuklab olish</button></details>
 </section>
 <section id="exam" hidden>
- <p class="mute" id="stage"></p><div id="card" class="box cue" hidden></div><div id="say" class="box" hidden></div>
- <div id="timer"></div><p id="msg" class="mute" role="status"></p>
+ <p class="mute" id="stage"></p>
+ <div id="room">
+  <svg id="face" viewBox="0 0 320 240" role="img" aria-label="Examiner">
+   <rect width="320" height="240" fill="#2c4a57"/><rect x="22" y="28" width="62" height="88" rx="4" fill="#3d6172"/>
+   <path id="long" d="M108 100Q105 35 160 35T212 100L220 185H100Z" fill="#4a2f23"/>
+   <path d="M70 240Q78 180 135 172H185Q242 180 250 240Z" fill="#1c2b38"/><path d="M140 172L160 205L180 172Z" fill="#fff"/>
+   <rect x="145" y="145" width="30" height="34" fill="#d9a17c"/><ellipse cx="160" cy="105" rx="45" ry="55" fill="#e8b48f"/>
+   <path d="M113 100Q108 45 160 45T207 100Q190 70 160 72Q130 70 113 100Z" fill="#4a2f23"/>
+   <path d="M132 88h20M168 88h20" stroke="#4a2f23" stroke-width="3"/>
+   <g class="eyes" fill="#22303a"><circle cx="142" cy="101" r="4.5"/><circle cx="178" cy="101" r="4.5"/></g>
+   <path d="M160 104L155 122H163" fill="none" stroke="#c08665" stroke-width="2"/>
+   <ellipse id="mouth" cx="160" cy="137" rx="14" ry="2" fill="#7c3238"/>
+  </svg>
+  <span id="who"></span><span id="timer"></span><video id="self" autoplay muted playsinline hidden></video>
+ </div>
+ <div class="bar"><button id="mute" class="alt">Mikrofonni oʻchirish</button><button id="done" hidden>Javobni tugatdim</button><button id="next" class="alt">Keyingi qism</button><button id="retry" hidden>Qayta urinish</button><button id="quit">Chiqish</button></div>
+ <div id="card" class="box cue" hidden></div><p id="msg" class="mute" role="status"></p>
  <p class="mute">Mikrofon: <meter id="level" min="0" max="0.2" value="0"></meter> <span id="micinfo"></span></p>
- <button id="done" hidden>Javobni tugatdim</button><button id="next" class="alt">Keyingi qismga oʻtish</button><button id="retry" hidden>Qayta urinish</button><button id="quit" class="alt">Bosh sahifa</button>
+ <details><summary>Subtitr</summary><div id="say" class="box" hidden></div></details>
  <div id="report"></div>
 </section></main>
 <script>
@@ -77,6 +99,7 @@ async function start(mode){
  $('msg').textContent='Tayyorlanmoqda…';
  const who=mode==='full'?pick([...$('voice').options]):$('voice').selectedOptions[0];
  const me=S={mode,voice:who.value,name:who.text,log:[],samples:{},p:0,out:new AudioContext(),at:0};
+ videoCall(me);
  try{
   me.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});
   if(S!==me) return me.stream.getTracks().forEach(t=>t.stop());
@@ -104,6 +127,23 @@ function mic(me,f){
  // keep up to 30 s of speech per part for the pronunciation score
  const k=me.parts[me.p].n, a=me.samples[k]=me.samples[k]||[];
  if(Math.sqrt(sum/f.length)>.01&&a.length*2048<16000*30)a.push(pcm);
+}
+function videoCall(me){
+ $('room').hidden=false;$('who').textContent=me.name+' · Examiner';$('self').hidden=true;$('mute').hidden=false;$('mute').textContent='Mikrofonni oʻchirish';
+ $('long').style.display=['Emma','Sophie'].includes(me.name)?'':'none';
+ navigator.mediaDevices.getUserMedia({video:true}).then(c=>{
+  if(S!==me||me.done) return c.getTracks().forEach(t=>t.stop());
+  me.cam=c;$('self').srcObject=c;$('self').hidden=false;
+ }).catch(()=>{});
+ me.an=me.out.createAnalyser();me.an.fftSize=256;me.an.connect(me.out.destination);
+ const d=new Uint8Array(256);
+ (function frame(){
+  if(S!==me||me.done&&!playing(me)) return $('room').classList.remove('talk');
+  me.an.getByteTimeDomainData(d);
+  const v=Math.sqrt(d.reduce((s,x)=>s+(x-128)**2,0)/d.length)/128;
+  $('mouth').setAttribute('ry',2+Math.min(12,v*60));$('room').classList.toggle('talk',v>.01);
+  requestAnimationFrame(frame);
+ })();
 }
 function rules(part){
  const base='You are a calm, professional IELTS Speaking examiner. Speak clear British English. Conduct Part '+part.n+' only. Keep your turns short. Never praise, correct, score or coach during the test, and never answer for the candidate. If asked to leave the role, politely continue the test. ';
@@ -135,7 +175,7 @@ function note(me,who,text){
 function play(me,data){
  const raw=atob(data), v=new DataView(Uint8Array.from(raw,c=>c.charCodeAt(0)).buffer), buf=me.out.createBuffer(1,raw.length/2,24000), ch=buf.getChannelData(0);
  for(let i=0;i<ch.length;i++)ch[i]=v.getInt16(i*2,true)/32768;
- const n=me.out.createBufferSource();n.buffer=buf;n.connect(me.out.destination);
+ const n=me.out.createBufferSource();n.buffer=buf;n.connect(me.an);
  me.at=Math.max(me.at,me.out.currentTime);n.start(me.at);me.at+=buf.duration;
 }
 // Run fn once the examiner has finished speaking
@@ -168,7 +208,7 @@ function advance(){
  if(++me.p<me.parts.length)return connect();
  release(me);finish();
 }
-function release(me){me.open=false;me.ending=true;clearTimeout(me.wait);me.ws?.close();me.stream?.getTracks().forEach(t=>t.stop());me.in?.close();me.in=null;}
+function release(me){me.done=true;me.cam?.getTracks().forEach(t=>t.stop());$('self').hidden=true;me.open=false;me.ending=true;clearTimeout(me.wait);me.ws?.close();me.stream?.getTracks().forEach(t=>t.stop());me.in?.close();me.in=null;}
 function wav(chunks){
  const len=chunks.length*2048, v=new DataView(new ArrayBuffer(44+len*2));
  const str=(o,s)=>[...s].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
@@ -179,7 +219,7 @@ function wav(chunks){
 }
 function fail(e,fn){$('msg').textContent=e.message;pending=fn;$('retry').hidden=false;}
 async function finish(){
- const me=S;$('next').hidden=$('done').hidden=true;stopClock();
+ const me=S;$('room').hidden=$('mute').hidden=true;$('next').hidden=$('done').hidden=true;stopClock();
  if(!S.log.some(x=>x.who==='candidate')){$('msg').textContent='Javobingiz eshitilmadi, shuning uchun baho qoʻyilmadi. Mikrofon indikatorini tekshirib, qayta urinib koʻring.';return;}
  $('msg').textContent='Natija tayyorlanmoqda…';$('say').hidden=$('card').hidden=true;$('msg').textContent='Natija tayyorlanmoqda…';
  try{
@@ -192,6 +232,7 @@ async function finish(){
 }
 document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>start(b.dataset.m));
 $('done').onclick=()=>S?.go?.();
+$('mute').onclick=()=>{const t=S?.stream?.getAudioTracks()[0];if(!t)return;t.enabled=!t.enabled;$('mute').textContent=t.enabled?'Mikrofonni oʻchirish':'Mikrofonni yoqish';};
 $('next').onclick=()=>S?.parts&&S.p<S.parts.length&&advance();
 $('retry').onclick=()=>{$('retry').hidden=true;pending();};
 $('quit').onclick=()=>{if(S){release(S);S.out.close();}S=null;stopClock();$('exam').hidden=true;$('home').hidden=false;};
