@@ -24,6 +24,7 @@ details{border-bottom:1px solid var(--line);padding:8px 0}
 .eyes{animation:blink 4s infinite;transform-origin:160px 101px}@keyframes blink{96%{transform:scaleY(.1)}}
 </style></head><body><main>
 <h1>IELTS Speaking Examiner</h1>
+<p class="mute">Versiya: avatar-2</p>
 <section id="home">
  <input id="code" type="password" placeholder="Kirish kodi">
  <label for="voice">Examiner (Part 1, 2 va 3 uchun; Full examda tasodifiy tanlanadi)</label>
@@ -160,13 +161,13 @@ async function startSimli(me){
   const [{token},lib]=await Promise.all([api('simli',{name:me.name}),import('https://cdn.jsdelivr.net/npm/simli-client@3.2.0/+esm')]);
   if(S!==me||me.done)return;
   c=new lib.SimliClient(token,$('avatar'),$('avaudio'),null);
-  const lost=()=>{if(me.simli===c){dropSimli(me);$('micinfo').textContent='Jonli avatar uzildi, chizilgan examiner davom etadi.';}};
+  const lost=why=>{if(me.simli===c){dropSimli(me);$('micinfo').textContent='Jonli avatar uzildi: '+(why||'sessiya yopildi');}};
   c.on('error',lost);c.on('stop',lost);
   c.on('speaking',()=>$('room').classList.add('talk'));c.on('silent',()=>$('room').classList.remove('talk'));
   await Promise.race([c.start(),new Promise((_,no)=>timer=setTimeout(()=>no(new Error('timeout')),20000))]);
   if(S!==me||me.done){c.stop().catch(()=>{});return;}
   me.simli=c;
- }catch(e){c?.stop().catch(()=>{});if(S===me){dropSimli(me);$('micinfo').textContent='Jonli avatar ulanmadi, chizilgan examiner ishlatiladi.';}}
+ }catch(e){c?.stop().catch(()=>{});if(S===me){dropSimli(me);$('micinfo').textContent='Jonli avatar ulanmadi. Sabab: '+(e?.message||e);}}
  finally{clearTimeout(timer);}
 }
 addEventListener('pagehide',()=>S?.simli?.stop());
